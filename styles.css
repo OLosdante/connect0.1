@@ -68,7 +68,7 @@ h1 {
 }
 .whyItemTittle, .jbh1{
     text-align: left;
-    color: black;
+    color: #fb5607;
     font-size: 30px solid;
 }
 .about{
@@ -474,6 +474,7 @@ p {
         margin: 3vw;
         padding: 5vw 0;
         text-align: left;
+        background-color: white;
       }
       .mobileNav{
         background-color: #fb5607;
@@ -493,11 +494,16 @@ p {
       h1 {
         font-size: 8vw;
       }
+      span {
+        color: #fb5607;
+        display: block;
+      }
       .description {
         color: #212529;
       }
       .h_one{
         padding: 4vw;
+        text-align: left;
       }
       .why{
         font-size: 8vw;
@@ -518,6 +524,9 @@ p {
         width: 100%;
         margin: 0;
         box-sizing: border-box;
+      }
+      .whyItemTittle{
+        color: #fb5607;
       }
       .wwd {
         width: 100%;

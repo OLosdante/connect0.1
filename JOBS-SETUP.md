@@ -19,7 +19,7 @@ The site is served by Cloudflare Pages. The `/api/jobs` endpoint is a Pages Func
 
 ## Deploy the site and API
 
-1. Create a Pages project in the Cloudflare dashboard and connect the Git repository. For CLI deployment, create the project with:
+1. Create a Pages project in the Cloudflare dashboard if you do not already have one. For CLI deployment, create it with:
 
    ```sh
    npx wrangler pages project create connect-job-listings --production-branch main
@@ -36,13 +36,16 @@ The site is served by Cloudflare Pages. The `/api/jobs` endpoint is a Pages Func
      ```
 
    Keep both values private; do not put them in website JavaScript or commit them to the project. Set them for production and preview as needed, then redeploy.
-5. Deploy from the connected Git repository. If using the CLI, create the Pages project first and then run:
+5. To deploy automatically from GitHub, create a Cloudflare API token with **Cloudflare Pages: Edit** permission for the account. In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret** and save the token as `CLOUDFLARE_API_TOKEN`. Keep the token private. The workflow in `.github/workflows/deploy-cloudflare-pages.yml` deploys the `main` branch to the existing `connect-job-listings` Pages project.
+6. If deploying manually with Wrangler, create the Pages project first and then run:
 
    ```sh
    npx wrangler pages deploy . --project-name=connect-job-listings
    ```
 
-6. Open `/admin.html` on the Cloudflare Pages site, sign in, and add jobs. Open `/jobs.html` to verify published listings.
+7. Open `/admin.html` on the Cloudflare Pages site, sign in, and add jobs. Open `/jobs.html` to verify published listings.
+
+The GitHub Actions workflow deploys to the Pages project, not the separate `connect0-1` Worker. That Worker may continue to report failed builds until its Git-based deployment is disconnected or corrected in Cloudflare.
 
 The administrator session is an HTTP-only secure cookie and expires after eight hours. If either secret changes, sign in again. The jobs API only returns published listings to public requests; administrator requests require a valid session.
 

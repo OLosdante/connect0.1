@@ -74,7 +74,7 @@
         try {
             const response = await fetch("/api/jobs");
             const result = await response.json().catch(() => ({
-                error: "Netlify returned a non-JSON response. Check that the functions are deployed and /api/jobs is routed correctly."
+                error: "Cloudflare returned a non-JSON response. Check that the Pages Function for /api/jobs is deployed."
             }));
             if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
             jobs = result.jobs;

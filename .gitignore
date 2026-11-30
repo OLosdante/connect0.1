@@ -1,4 +1,7 @@
 node_modules/
-.netlify/
 .env
 .env.*
+.dev.vars
+.wrangler/
+jobs-export.json
+jobs-import.sql

@@ -37,7 +37,7 @@
             body: JSON.stringify(body)
         });
         const result = await response.json().catch(() => ({
-            error: "Netlify returned a non-JSON response. Check that the functions are deployed and /api/jobs is routed correctly."
+            error: "Cloudflare returned a non-JSON response. Check that the Pages Function for /api/jobs is deployed."
         }));
         if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
         return result;
@@ -46,7 +46,7 @@
     async function loadJobs() {
         const response = await fetch("/api/jobs?admin=1");
         const result = await response.json().catch(() => ({
-            error: "Netlify returned a non-JSON response. Check that the functions are deployed and /api/jobs is routed correctly."
+            error: "Cloudflare returned a non-JSON response. Check that the Pages Function for /api/jobs is deployed."
         }));
         if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
         jobs = result.jobs;
@@ -110,7 +110,7 @@
             card.append(actions);
             jobsList.append(card);
         }
-        setStatus(`${jobs.length} ${jobs.length === 1 ? "listing" : "listings"} loaded from Netlify storage.`);
+        setStatus(`${jobs.length} ${jobs.length === 1 ? "listing" : "listings"} loaded from Cloudflare storage.`);
     }
 
     loginForm.addEventListener("submit", async (event) => {
@@ -195,7 +195,7 @@
         if (error.message.includes("401")) {
             showSignedOut("Sign in with the administrator password to manage listings.");
         } else {
-            showSignedOut(`Could not connect to Netlify storage: ${error.message}`);
+            showSignedOut(`Could not connect to Cloudflare storage: ${error.message}`);
         }
     });
 })();

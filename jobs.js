@@ -51,7 +51,11 @@
             addText(card, "h2", "", job.title);
             addText(card, "p", "job-company", job.company);
             addText(card, "p", "job-location", job.location);
-            addText(card, "p", "job-description", job.description);
+            const description = document.createElement("details");
+            description.className = "job-more";
+            addText(description, "summary", "", "Read more");
+            addText(description, "p", "job-description", job.description);
+            card.append(description);
 
             if (job.apply_url) {
                 let applyUrl;

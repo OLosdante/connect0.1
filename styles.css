@@ -406,14 +406,16 @@ p {
     font-size: 16px;
     line-height: 1.6;
 }
-.blog-more summary {
+.blog-more summary,
+.job-more summary {
     width: fit-content;
     margin-top: 16px;
     color: #fb5607;
     font-weight: bold;
     cursor: pointer;
 }
-.blog-more[open] summary {
+.blog-more[open] summary,
+.job-more[open] summary {
     margin-bottom: 12px;
 }
 

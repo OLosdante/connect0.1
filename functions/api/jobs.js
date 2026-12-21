@@ -139,8 +139,9 @@ function validateJob(input) {
         if (typeof input.apply_url !== "string") throw new HttpError(400, "Application link is invalid.");
         const applicationLink = input.apply_url.trim();
         const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
-        if (emailPattern.test(applicationLink)) {
-            job.apply_url = `mailto:${applicationLink}`;
+        const emailAddress = applicationLink.replace(/^mailto:/i, "");
+        if (emailPattern.test(emailAddress)) {
+            job.apply_url = `mailto:${emailAddress}`;
             return job;
         }
 

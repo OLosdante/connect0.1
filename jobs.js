@@ -6,6 +6,7 @@
     const mobileNavButton = document.getElementById("mobilenav");
     const mobileNav = document.getElementById("mobileN");
     const mobileNavCloseButton = document.getElementById("closebtn");
+    const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
     let jobs = [];
 
     mobileNavButton.addEventListener("click", () => {
@@ -67,15 +68,22 @@
 
             if (job.apply_url) {
                 let applyUrl;
+                const applicationLink = job.apply_url.trim();
+                const emailAddress = applicationLink.replace(/^mailto:/i, "");
+                const normalizedLink = emailPattern.test(emailAddress)
+                    ? `mailto:${emailAddress}`
+                    : applicationLink;
                 try {
-                    applyUrl = new URL(job.apply_url);
+                    applyUrl = new URL(normalizedLink);
                 } catch {
                     addText(card, "p", "job-link-warning", "Application link is invalid; contact the employer for application details.");
                     listings.append(card);
                     continue;
                 }
+                const isEmailLink = applyUrl.protocol === "mailto:" &&
+                    !applyUrl.search && !applyUrl.hash && emailPattern.test(applyUrl.pathname);
                 if (applyUrl.protocol !== "https:" && applyUrl.protocol !== "http:" &&
-                    (applyUrl.protocol !== "mailto:" || !applyUrl.pathname)) {
+                    !isEmailLink) {
                     addText(card, "p", "job-link-warning", "Application link is invalid; contact the employer for application details.");
                 } else {
                     const link = addText(card, "a", "job-apply", "Apply now");

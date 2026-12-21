@@ -147,6 +147,16 @@ test("jobs API protects admin actions and supports listing CRUD", async () => {
     });
     assert.equal(invalidLinkResponse.status, 400);
 
+    const mailtoUpdateResponse = await onRequest({
+        request: request("/api/jobs", "POST", {
+            action: "update",
+            job: { ...job, id: created.id, apply_url: "mailto:apply@example.com" }
+        }, cookie),
+        env
+    });
+    assert.equal(mailtoUpdateResponse.status, 200);
+    assert.equal((await mailtoUpdateResponse.json()).job.apply_url, "mailto:apply@example.com");
+
     const updateResponse = await onRequest({
         request: request("/api/jobs", "POST", {
             action: "update",

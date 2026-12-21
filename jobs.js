@@ -5,12 +5,18 @@
     const typeFilter = document.getElementById("jobType");
     const mobileNavButton = document.getElementById("mobilenav");
     const mobileNav = document.getElementById("mobileN");
+    const mobileNavCloseButton = document.getElementById("closebtn");
     let jobs = [];
 
     mobileNavButton.addEventListener("click", () => {
         const isOpen = mobileNav.style.display === "flex";
         mobileNav.style.display = isOpen ? "none" : "flex";
         mobileNavButton.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    mobileNavCloseButton.addEventListener("click", () => {
+        mobileNav.style.display = "none";
+        mobileNavButton.setAttribute("aria-expanded", "false");
     });
 
     function addText(parent, tag, className, text) {

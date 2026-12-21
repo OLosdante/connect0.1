@@ -23,14 +23,12 @@ let mobileclose = document.getElementById("closebtn")
 let admin = document.getElementById("adminbtn")
 
 
-mobileclose.addEventListener("click", function(){
-    mobile.style.display = "none"
-    admin.style.display = "none"
-})
 
 mobileNav.addEventListener("click", function(){
     mobile.style.display = "flex"
-    admin.style.display = "flex"
+    if (admin) {
+        admin.style.display = "flex"
+    }
 })
 
 
@@ -64,10 +62,18 @@ mobileblog.addEventListener("click", function(){
 })
 
 
-admin.addEventListener("click", function(){
-    window.location.href = "admin.html"
-})
+if (admin) {
+    admin.addEventListener("click", function(){
+        window.location.href = "admin.html"
+    })
+}
 
+mobileclose.addEventListener("click", function(){
+    mobile.style.display = "none"
+    if (admin) {
+        admin.style.display = "none"
+    }
+})
 
 
 

@@ -18,10 +18,15 @@ let mobilehome = document.getElementById("homebtnM")
 let mobilejob = document.getElementById("jobbtnM")
 let mobileabout = document.getElementById("aboutbtnM")
 let mobileblog = document.getElementById("blogbtnM")
+let mobileclose = document.getElementById("closebtn")
 
 let admin = document.getElementById("adminbtn")
 
 
+mobileclose.addEventListener("click", function(){
+    mobile.style.display = "none"
+    admin.style.display = "none"
+})
 
 mobileNav.addEventListener("click", function(){
     mobile.style.display = "flex"

@@ -76,7 +76,9 @@
         fields.location.value = job.location;
         fields.workType.value = job.work_type;
         fields.description.value = job.description;
-        fields.applyUrl.value = job.apply_url || "";
+        fields.applyUrl.value = job.apply_url && job.apply_url.startsWith("mailto:")
+            ? job.apply_url.slice("mailto:".length)
+            : job.apply_url || "";
         fields.published.checked = job.published;
         document.getElementById("formHeading").textContent = "Edit job";
         cancelEdit.hidden = false;

@@ -249,6 +249,17 @@ p {
     font-size: 16px;
     line-height: 1.5;
 }
+.job-show-less {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fb5607;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: underline;
+    cursor: pointer;
+}
 .job-apply {
     display: inline-block;
     margin-top: 12px;

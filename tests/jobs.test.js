@@ -126,7 +126,7 @@ test("jobs API protects admin actions and supports listing CRUD", async () => {
         location: "Onsite",
         description: "A new listing",
         work_type: "Onsite",
-        apply_url: null,
+        apply_url: "apply@example.com",
         published: true
     };
     const createResponse = await onRequest({
@@ -136,13 +136,28 @@ test("jobs API protects admin actions and supports listing CRUD", async () => {
     assert.equal(createResponse.status, 201);
     const created = (await createResponse.json()).job;
     assert.equal(created.published, true);
+    assert.equal(created.apply_url, "mailto:apply@example.com");
+
+    const invalidLinkResponse = await onRequest({
+        request: request("/api/jobs", "POST", {
+            action: "create",
+            job: { ...job, apply_url: "javascript:alert(1)" }
+        }, cookie),
+        env
+    });
+    assert.equal(invalidLinkResponse.status, 400);
 
     const updateResponse = await onRequest({
-        request: request("/api/jobs", "POST", { action: "update", job: { ...job, id: created.id, title: "Updated role" } }, cookie),
+        request: request("/api/jobs", "POST", {
+            action: "update",
+            job: { ...job, id: created.id, title: "Updated role", apply_url: "https://example.com/apply" }
+        }, cookie),
         env
     });
     assert.equal(updateResponse.status, 200);
-    assert.equal((await updateResponse.json()).job.title, "Updated role");
+    const updated = (await updateResponse.json()).job;
+    assert.equal(updated.title, "Updated role");
+    assert.equal(updated.apply_url, "https://example.com/apply");
 
     const deleteResponse = await onRequest({
         request: request("/api/jobs", "POST", { action: "delete", id: created.id }, cookie),

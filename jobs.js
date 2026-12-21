@@ -53,8 +53,16 @@
             addText(card, "p", "job-location", job.location);
             const description = document.createElement("details");
             description.className = "job-more";
-            addText(description, "summary", "", "Read more");
-            addText(description, "p", "job-description", job.description);
+            const summary = addText(description, "summary", "", "Read more");
+            const descriptionContent = document.createElement("div");
+            addText(descriptionContent, "p", "job-description", job.description);
+            const showLess = addText(descriptionContent, "button", "job-show-less", "Show less");
+            showLess.type = "button";
+            showLess.addEventListener("click", () => {
+                description.open = false;
+                summary.focus();
+            });
+            description.append(descriptionContent);
             card.append(description);
 
             if (job.apply_url) {
@@ -66,13 +74,16 @@
                     listings.append(card);
                     continue;
                 }
-                if (applyUrl.protocol !== "https:" && applyUrl.protocol !== "http:") {
+                if (applyUrl.protocol !== "https:" && applyUrl.protocol !== "http:" &&
+                    (applyUrl.protocol !== "mailto:" || !applyUrl.pathname)) {
                     addText(card, "p", "job-link-warning", "Application link is invalid; contact the employer for application details.");
                 } else {
                     const link = addText(card, "a", "job-apply", "Apply now");
                     link.href = applyUrl.href;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
+                    if (applyUrl.protocol === "https:" || applyUrl.protocol === "http:") {
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                    }
                 }
             }
             listings.append(card);

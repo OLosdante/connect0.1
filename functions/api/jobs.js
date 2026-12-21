@@ -137,14 +137,21 @@ function validateJob(input) {
         job.apply_url = null;
     } else {
         if (typeof input.apply_url !== "string") throw new HttpError(400, "Application link is invalid.");
+        const applicationLink = input.apply_url.trim();
+        const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
+        if (emailPattern.test(applicationLink)) {
+            job.apply_url = `mailto:${applicationLink}`;
+            return job;
+        }
+
         let url;
         try {
-            url = new URL(input.apply_url);
+            url = new URL(applicationLink);
         } catch {
-            throw new HttpError(400, "Application link must be a valid HTTP or HTTPS URL.");
+            throw new HttpError(400, "Application link must be a valid HTTP or HTTPS URL or email address.");
         }
         if (url.protocol !== "http:" && url.protocol !== "https:") {
-            throw new HttpError(400, "Application link must use HTTP or HTTPS.");
+            throw new HttpError(400, "Application link must use HTTP or HTTPS, or be an email address.");
         }
         job.apply_url = url.href;
     }

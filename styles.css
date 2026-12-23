@@ -44,8 +44,6 @@ body {
     white-space: nowrap;
     font-family: Cal Sans, ui-sans-serif, system-ui, sans-serif;
     text-decoration: none;
-    text-decoration: none;
-    
 }
 .mobileNav{
     display: none;
@@ -91,12 +89,17 @@ p {
     padding-bottom: 20px;
 }
 .wwd {
-    width: 40%;
+    width: 48%;
     background-color: grey;
     text-align: left;
     padding: 8px;
     border-radius: 20px;
     color: #212529;
+    box-sizing: border-box;
+}
+.WWD {
+    width: 90%;
+    margin: 0 auto;
 }
 .wwdh{
     color: black;
@@ -174,6 +177,10 @@ p {
 }
 .footer a {
     color: #fefae0;
+}
+.navbtn,
+.navbtnM {
+    text-decoration: none;
 }
 .about-section {
     padding: 24px 0 48px;
@@ -264,6 +271,21 @@ p {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: 20px;
     text-align: left;
+}
+.view-more-jobs {
+    display: block;
+    margin: 24px auto 0;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #fb5607;
+    color: #212529;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+.view-more-jobs[hidden] {
+    display: none;
 }
 .job-card,
 .admin-panel,
@@ -599,6 +621,10 @@ p {
         width: 100%;
         margin: 0;
         box-sizing: border-box;
+      }
+      .WWD {
+        width: 90%;
+        margin: 0 auto;
       }
       .blog-page {
         padding: 0 4vw 32px;

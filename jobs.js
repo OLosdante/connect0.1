@@ -3,8 +3,10 @@
     const listings = document.getElementById("jobListings");
     const search = document.getElementById("jobSearch");
     const typeFilter = document.getElementById("jobType");
+    const viewMoreButton = document.getElementById("viewMoreJobs");
     const emailPattern = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
     let jobs = [];
+    let showAllJobs = false;
 
     function addText(parent, tag, className, text) {
         const element = document.createElement(tag);
@@ -23,6 +25,7 @@
         });
 
         listings.replaceChildren();
+        viewMoreButton.hidden = matches.length <= 2;
         if (!matches.length) {
             status.textContent = jobs.length
                 ? "No jobs match your search."
@@ -31,7 +34,10 @@
         }
 
         status.textContent = `${matches.length} ${matches.length === 1 ? "job" : "jobs"} available`;
-        for (const job of matches) {
+        const visibleJobs = showAllJobs ? matches : matches.slice(0, 2);
+        viewMoreButton.textContent = showAllJobs ? "Show fewer jobs" : "View more jobs";
+        viewMoreButton.setAttribute("aria-expanded", String(showAllJobs));
+        for (const job of visibleJobs) {
             const card = document.createElement("article");
             card.className = "job-card";
             addText(card, "span", "job-type", job.work_type);
@@ -99,7 +105,16 @@
         }
     }
 
-    search.addEventListener("input", renderJobs);
-    typeFilter.addEventListener("change", renderJobs);
+    function resetJobList() {
+        showAllJobs = false;
+        renderJobs();
+    }
+
+    viewMoreButton.addEventListener("click", () => {
+        showAllJobs = !showAllJobs;
+        renderJobs();
+    });
+    search.addEventListener("input", resetJobList);
+    typeFilter.addEventListener("change", resetJobList);
     loadJobs();
 })();

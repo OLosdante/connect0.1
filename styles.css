@@ -146,8 +146,54 @@ p {
     margin: 0;
     padding: 20px;
 }
+.footer h2 {
+    color: #fefae0;
+}
+.footer-legal {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 24px 0 12px;
+}
+.footer-legal details {
+    max-width: 720px;
+    color: #fefae0;
+    text-align: left;
+}
+.footer-legal summary {
+    color: #fefae0;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.footer-legal p {
+    max-width: 720px;
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.6;
+}
 .footer a {
     color: #fefae0;
+}
+.about-section {
+    padding: 24px 0 48px;
+}
+.about-section > h2,
+.about-section > .h2 {
+    color: #212529;
+    font-size: 40px;
+}
+.about-section > .h2 {
+    margin: 36px 0 20px;
+}
+.wwdh {
+    font-weight: normal;
+}
+#home,
+#jobs,
+#about,
+#contact {
+    scroll-margin-top: 20px;
 }
 .sr-only {
     position: absolute;
@@ -569,6 +615,17 @@ p {
       .job-tools label:first-child,
       .job-tools label:last-child {
         width: 100%;
+      }
+      .about-section {
+        padding: 12px 4vw 32px;
+      }
+      .about-section > h2,
+      .about-section > .h2 {
+        font-size: 8vw;
+      }
+      .footer-legal {
+        flex-direction: column;
+        align-items: center;
       }
       .jobs-page,
       .admin-page {

@@ -18,20 +18,20 @@
     <div class="nav">
         <div class="logo"></div>
         <div class="title">Connect</div>
-        <button id="homebtn" class="navbtn">Home</button>
-        <button id="jobbtn" class="navbtn">Jobs</button>
-        <button id="aboutbtn" class="navbtn">About Us</button>
-        <button id="blogbtn" class="navbtn">Blogs</button>
-        <button id="contactbtn" class="navbtn">Contact us</button>
+        <a id="homebtn" class="navbtn" href="index.html#home">Home</a>
+        <a id="jobbtn" class="navbtn" href="index.html#jobs">Jobs</a>
+        <a id="aboutbtn" class="navbtn" href="index.html#about">About Us</a>
+        <a id="blogbtn" class="navbtn" href="blogs.html" aria-current="page">Blogs</a>
+        <a id="contactbtn" class="navbtn" href="index.html#contact">Contact us</a>
         <button id="mobilenav" class="mobileNav" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
     <div id="mobileN" class="mobileN">
                 <button id="closebtn" class="closebtn" aria-label="Close navigation">X</button>
-                <button id="homebtnM" class="navbtnM">Home</button>
-                <button id="jobbtnM" class="navbtnM">Jobs</button>
-                <button id="aboutbtnM" class="navbtnM">About Us</button>
-                <button id="blogbtnM" class="navbtnM">Blogs</button>
-                <button id="contactbtnM" class="navbtnM">Contact us</button>
+                <a id="homebtnM" class="navbtnM" href="index.html#home">Home</a>
+                <a id="jobbtnM" class="navbtnM" href="index.html#jobs">Jobs</a>
+                <a id="aboutbtnM" class="navbtnM" href="index.html#about">About Us</a>
+                <a id="blogbtnM" class="navbtnM" href="blogs.html" aria-current="page">Blogs</a>
+                <a id="contactbtnM" class="navbtnM" href="index.html#contact">Contact us</a>
             </div>
     <main class="blog-page">
         <section class="blog-hero" aria-labelledby="blog-heading">
@@ -441,6 +441,7 @@
     </main>
 
     <footer class="footer">
+            <h2>Contact us</h2>
             <div class="social-item">
                 <i  class="fab fa-linkedin-in"></i>
                 <p class="socials">Linkedin</p>
@@ -451,11 +452,21 @@
             </div>
             <div class="social-item">
                 <i class="fa-solid fa-phone"></i>
-                <p class="fp">+234 911 439 6558</p>
+                <a class="fp" href="tel:+2349114396558">+234 911 439 6558</a>
             </div>
             <div class="social-item">
                 <i class="fa-solid fa-envelope"></i>
-                <p class="fp">infinitekonsultancy@gmail.com</p>
+                <a class="fp" href="mailto:infinitekonsultancy@gmail.com">infinitekonsultancy@gmail.com</a>
+            </div>
+            <div class="footer-legal">
+                <details>
+                    <summary>Privacy Policy</summary>
+                    <p>Connect uses information you choose to provide when contacting us or applying for a role to respond to your request. Job searches are used to filter listings in your browser. Application details are sent to the employer or contact shown on the listing. Contact us if you have questions about information you have shared with us.</p>
+                </details>
+                <details>
+                    <summary>Terms of Use</summary>
+                    <p>Connect provides job listings and recruitment information for general informational purposes. Listing details may change, and employers are responsible for their opportunities and application processes. Please verify role details with the employer before sharing personal information. Use this website lawfully and do not submit false or misleading information.</p>
+                </details>
             </div>
             <p class="copyright">Copyright © 2026 connect. All rights reserved.</p>
     </footer>
